@@ -9,7 +9,7 @@ cask "gnos" do
   desc "Reading, notes, and study workspace"
   homepage "https://github.com/GnosApp/Gnos"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
   depends_on arch: :arm64
 
   app "Gnos.app"
