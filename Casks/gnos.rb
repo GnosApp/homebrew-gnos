@@ -14,6 +14,16 @@ cask "gnos" do
 
   app "Gnos.app"
 
+  # Unsigned/unnotarized build — Gatekeeper flags it "damaged" otherwise.
+  # Strips the quarantine attribute brew itself applies on download so a
+  # normal `brew install --cask gnos` just works without a manual xattr
+  # step. Real fix later is code-signing + notarizing the release build.
+  postflight do
+    system_command "/usr/bin/xattr",
+                    args: ["-d", "com.apple.quarantine", "#{appdir}/Gnos.app"],
+                    sudo: false
+  end
+
   zap trash: [
     "~/Library/Application Support/com.gnos.dev",
     "~/Library/Preferences/com.gnos.dev.plist",
